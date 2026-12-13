@@ -27,7 +27,9 @@
 -include $(COMMON_PATH)/BoardConfigCommon.mk
 
 # Recovery
-TARGET_OTA_ASSERT_DEVICE := waffle
+# Allow both domestic (OP595DL1) and global (OP5929L1) OTA packages to flash.
+# check_newer_ab_build() splits this value on [,|] into ro.twrp.target.devices.
+TARGET_OTA_ASSERT_DEVICE := waffle,OP595DL1,OP5929L1
 
 # TWRP specific build flags
 TW_FRAMERATE := 120
@@ -37,9 +39,6 @@ TW_FRAMERATE := 120
 
 # Fix Touchscreen issue
 TW_NO_SCREEN_BLANK := true
-
-# Fix refresh rate
-AERA_DRM_FIXED_REFRESH_RATE := 120
 
 # Use rm instead of the format
 TW_ALWAYS_RMRF := true
