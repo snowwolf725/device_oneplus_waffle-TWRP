@@ -26,25 +26,12 @@
 # Inherit from common
 -include $(COMMON_PATH)/BoardConfigCommon.mk
 
-# Recovery
-# Allow both domestic (OP595DL1) and global (OP5929L1) OTA packages to flash.
-# check_newer_ab_build() splits this value on [,|] into ro.twrp.target.devices.
-TARGET_OTA_ASSERT_DEVICE := waffle,OP595DL1,OP5929L1
-
 # TWRP specific build flags
+TW_NO_SCREEN_BLANK := true
+TW_MAX_BRIGHTNESS := 2048
 TW_FRAMERATE := 120
 
-# Enable event log
-# TWRP_EVENT_LOGGING := true
-
-# Fix Touchscreen issue
-TW_NO_SCREEN_BLANK := true
-
-# Use rm instead of the format
-TW_ALWAYS_RMRF := true
-
 # Vibrator
-# TW_USE_QCOM_HAPTICS_VIBRATOR := true
 TW_SUPPORT_INPUT_AIDL_HAPTICS := true
 TW_SUPPORT_INPUT_AIDL_HAPTICS_FIX_OFF := true
 
