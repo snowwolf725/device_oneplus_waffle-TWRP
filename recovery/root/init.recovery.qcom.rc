@@ -39,6 +39,10 @@ service post-boot-script /system/bin/sh -c /vendor/bin/init.kernel.post_boot-pin
 
 on init
     setprop sys.usb.configfs 1
+    # Boot with both MTP and ADB so neither needs a manual switch.
+    setprop sys.usb.config mtp,adb
+    # Higher refresh is opt-in upstream; enable it before minui picks a DRM mode.
+    setprop twrp.drm.fast_mode true
     setprop prepdecrypt.setpatch true
     start vendor.boot-qti
     start vendor.gatekeeper_default
