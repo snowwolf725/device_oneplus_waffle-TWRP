@@ -1,8 +1,8 @@
 [
   {
     "remote": "snowwolf725",
-    "repository": "device_oneplus_sm86xx-common_ofox",
+    "repository": "device_oneplus_sm86xx-common-TWRP",
     "target_path": "device/oneplus/sm86xx-common",
-    "branch": "fox_12.1"
+    "branch": "fox_16.0"
   }
 ]
